@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { RevealOnScroll } from "@/components/RevealOnScroll";
+import { ABOUT_MEDIUM_SIZES, ABOUT_PORTRAIT_SIZES, ARTWORK_QUALITY } from "@/lib/image-quality";
 import { exhibitions, type Exhibition } from "@/lib/works";
 
 type Props = {
@@ -94,7 +95,8 @@ export async function AboutPageSections({ locale }: Props) {
                 alt={t("portraitAlt")}
                 fill
                 preload
-                sizes="(max-width: 768px) 100vw, 40vw"
+                quality={ARTWORK_QUALITY}
+                sizes={ABOUT_PORTRAIT_SIZES}
                 className="object-cover"
               />
             </div>
@@ -115,7 +117,8 @@ export async function AboutPageSections({ locale }: Props) {
                   src="/images/work-in-progress.webp"
                   alt={t("studioAlt")}
                   fill
-                  sizes="(max-width: 768px) 100vw, 40vw"
+                  quality={ARTWORK_QUALITY}
+                  sizes={ABOUT_PORTRAIT_SIZES}
                   className="object-cover"
                 />
               </div>
@@ -160,7 +163,8 @@ export async function AboutPageSections({ locale }: Props) {
                       src={medium.image}
                       alt={medium.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      quality={ARTWORK_QUALITY}
+                      sizes={ABOUT_MEDIUM_SIZES}
                       className="image-hover object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ARTWORK_QUALITY, EXHIBITION_SIZES } from "@/lib/image-quality";
 import { exhibitionImages } from "@/lib/works";
 import { featuredOgAlt, pageMetadata } from "@/lib/seo";
 
@@ -45,7 +46,8 @@ export default async function ExhibitionsPage({ params }: Props) {
               src={item.image}
               alt={item.caption}
               fill
-              sizes="(max-width: 768px) 100vw, 25vw"
+              quality={ARTWORK_QUALITY}
+              sizes={EXHIBITION_SIZES}
               className="image-hover object-cover"
               preload={index === 0}
             />

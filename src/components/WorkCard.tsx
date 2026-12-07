@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+import { ARTWORK_QUALITY, WORK_CARD_SIZES } from "@/lib/image-quality";
 import { displayWorkTitle, type Work } from "@/lib/works";
 
 type Props = {
@@ -29,7 +30,8 @@ export function WorkCard({
             alt={title}
             fill
             preload={preload}
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            quality={ARTWORK_QUALITY}
+            sizes={WORK_CARD_SIZES}
             className="image-hover object-cover"
           />
           <div className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/10" />

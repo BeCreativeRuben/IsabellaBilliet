@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { WorkCard } from "@/components/WorkCard";
 import { HeroAmbience } from "@/components/HeroAmbience";
 import { displayWorkTitle, getFeaturedWorks, getRecentWorks } from "@/lib/works";
+import { ARTWORK_QUALITY, FEATURED_SIZES } from "@/lib/image-quality";
 import { featuredOgAlt, pageMetadata } from "@/lib/seo";
 
 type Props = {
@@ -87,7 +88,8 @@ export default async function HomePage({ params }: Props) {
                     alt={displayWorkTitle(featured.title, untitledLabel)}
                     fill
                     preload
-                    sizes="(max-width: 768px) 40vw, 40vw"
+                    quality={ARTWORK_QUALITY}
+                    sizes={FEATURED_SIZES}
                     className="image-hover object-cover"
                   />
                 </div>
