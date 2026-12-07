@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { ARTWORK_QUALITY, WORK_DETAIL_SIZES } from "@/lib/image-quality";
 import { displayWorkTitle, getWorkBySlug, works, type Work } from "@/lib/works";
 import { pageMetadata, visualArtworkJsonLd, workMetaDescription } from "@/lib/seo";
 
@@ -72,7 +73,8 @@ export default async function WorkDetailPage({ params }: Props) {
               alt={work.title}
               fill
               preload
-              sizes="(max-width: 1024px) 100vw, 66vw"
+              quality={ARTWORK_QUALITY}
+              sizes={WORK_DETAIL_SIZES}
               className="object-cover"
             />
           </div>
