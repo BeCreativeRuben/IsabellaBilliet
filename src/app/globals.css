@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --cream: #f4efe6;
-  --cream-dark: #e8e0d4;
+  /* original background: --cream #f4efe6, --cream-dark #e8e0d4 (saved 2026-12-07). Revert those two lines to restore. */
+  --cream: #f8f5ef;
+  --cream-dark: #f0ebe3;
   --ink: #1a1714;
   --ink-muted: #5c564e;
   --sage: #7d8b6f;
